@@ -219,3 +219,27 @@ export const education = {
   school: 'MNM Jain Engineering College, Chennai',
   graduated: '2021',
 } as const
+
+/**
+ * The hero's 3D full-stack model, top layer first. Each layer lists
+ * technologies from the stack above — nothing here that is not elsewhere in
+ * this file.
+ */
+export const stackLayers = [
+  { id: 'interface', label: 'Interface', tech: 'React · Next.js · TypeScript' },
+  { id: 'api', label: 'API', tech: 'Node.js · Express · GraphQL · REST' },
+  { id: 'realtime', label: 'Real-time & cloud', tech: 'WebSockets · Docker · AWS' },
+  { id: 'data', label: 'Data', tech: 'PostgreSQL · MongoDB · Redis' },
+] as const
+
+/**
+ * Requests a visitor can send through the model. Every response body is a
+ * fact from the profile, metrics or case studies above.
+ */
+export const stackRequests = [
+  { method: 'GET', path: '/api/profile', status: '200 OK', body: 'Full Stack Software Engineer · Chennai' },
+  { method: 'GET', path: '/api/experience', status: '200 OK', body: '5+ years' },
+  { method: 'GET', path: '/api/stack', status: '200 OK', body: 'React · Node.js · PostgreSQL' },
+  { method: 'GET', path: '/api/work', status: '200 OK', body: 'Falcon.ai · Edenred · Reliance Jio Tesseract' },
+  { method: 'POST', path: '/api/hello', status: '201 Created', body: 'Let’s talk' },
+] as const

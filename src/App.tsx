@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react'
 import { prefersReducedMotion } from '@/lib/env'
 import { useScrollReveals } from '@/lib/useScrollReveals'
 import { SmoothScroll } from '@/providers/SmoothScroll'
+import { CommandPalette } from '@/components/ui/CommandPalette'
 import { Cursor } from '@/components/ui/Cursor'
 import { Footer } from '@/components/layout/Footer'
 import { Nav } from '@/components/layout/Nav'
@@ -48,6 +49,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <CommandPalette />
 
         {/* Film grain over everything */}
         <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[80] opacity-[0.07] mix-blend-overlay" />

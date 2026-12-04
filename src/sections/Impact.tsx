@@ -5,6 +5,7 @@ import { experience, metrics, type MetricViz } from '@/data/site'
 import { Counter } from '@/components/ui/Counter'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SplitText } from '@/components/ui/SplitText'
+import { trackSpotlight } from '@/lib/spotlight'
 
 /* Each visual is a literal picture of its number — nothing decorative is implied. */
 
@@ -143,8 +144,17 @@ export function Impact() {
               <li
                 key={metric.label}
                 data-metric
+                onPointerMove={trackSpotlight}
                 className="group relative flex flex-col justify-between gap-12 border-b border-r border-line p-7 transition-colors duration-700 hover:bg-char md:min-h-[26rem] md:p-10 xl:p-14"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{
+                    background:
+                      'radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), rgb(200 255 46 / 0.1), transparent 65%)',
+                  }}
+                />
                 <div className="flex items-start justify-between gap-6">
                   <h3 className="eyebrow max-w-[14rem] leading-relaxed">
                     <span className="mb-2 block text-acid">0{i + 1}</span>

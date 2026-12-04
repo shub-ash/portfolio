@@ -43,11 +43,15 @@ to 3 messages per 10 minutes per IP. Read messages in the Supabase table editor.
 ```
 src/
   data/site.ts            content
-  lib/                    gsap setup, env helpers, contact client, scroll reveals
+  lib/                    gsap setup, env helpers, contact client, scroll reveals,
+                          stage.ts (state shared between the DOM and the 3D scenes)
   providers/SmoothScroll  Lenis, driven by the GSAP ticker
-  components/ui           Button, Magnetic, Cursor, SplitText, Counter, …
+  components/ui           Button, Magnetic, Cursor, SplitText, Counter, CommandPalette, …
   components/layout       Nav, Preloader, Footer
-  components/three        WebGL hero scene + shaders (lazy-loaded)
+  components/three        WebGL, all lazy-loaded:
+                            HeroScene + Stack   the hero's full-stack model
+                            ProjectScene        scroll-driven concept scenes for the case studies
+                            studio.ts           procedural lighting + shared helpers
   sections/               Hero, Marquee, About, Impact, TechUniverse, Work, Experience, Contact
 supabase/                 migration + `contact` Edge Function
 scripts/                  résumé source + PDF generator
@@ -58,7 +62,9 @@ scripts/                  résumé source + PDF generator
 - `prefers-reduced-motion` disables the preloader, smooth scroll, custom cursor, scroll
   animations and the WebGL render loop (a single static frame is drawn instead).
 - The custom cursor and magnetic effects only run on mouse/trackpad devices.
-- The 3D scene pauses when off-screen and falls back to a CSS orb if WebGL is unavailable.
+- 3D scenes render only while on screen. Without WebGL the hero falls back to a CSS orb and
+  the case studies to their 2D concept diagrams (also used under reduced motion).
+- Under reduced motion the hero is not pinned, so there is no scroll-driven exploded view.
 - Scroll-reveal attributes: `data-reveal`, `data-split-reveal`, `data-parallax="0.2"`.
 
 ## Before deploying

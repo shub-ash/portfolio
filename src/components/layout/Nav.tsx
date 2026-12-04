@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Command, Menu, X } from 'lucide-react'
 import { navLinks, profile } from '@/data/site'
+import { openPalette } from '@/components/ui/CommandPalette'
 import { Magnetic } from '@/components/ui/Magnetic'
 import { cn } from '@/lib/env'
 
@@ -104,6 +105,15 @@ export function Nav({ visible }: { visible: boolean }) {
             </ul>
 
             <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={openPalette}
+                aria-label="Open command menu"
+                aria-keyshortcuts="Meta+K Control+K"
+                className="hidden items-center gap-1.5 rounded-full border border-bone/20 px-3.5 py-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ash transition-colors duration-300 hover:border-bone hover:text-bone md:flex"
+              >
+                <Command size={12} aria-hidden="true" />K
+              </button>
               <Magnetic className="hidden sm:inline-block">
                 <a
                   href="#contact"

@@ -4,7 +4,7 @@ import { cn, prefersReducedMotion } from '@/lib/env'
 import { projects, type Project } from '@/data/site'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SplitText } from '@/components/ui/SplitText'
-import { ProjectPreview } from './work/Previews'
+import { ProjectFigure } from './work/ProjectFigure'
 
 function CaseStudy({ project, flip }: { project: Project; flip: boolean }) {
   return (
@@ -42,7 +42,7 @@ function CaseStudy({ project, flip }: { project: Project; flip: boolean }) {
           data-case-preview
           className={cn('lg:sticky lg:top-28 lg:col-span-7 lg:self-start', flip && 'lg:order-2 lg:col-start-6')}
         >
-          <ProjectPreview id={project.id} figure={project.index} />
+          <ProjectFigure project={project} />
         </div>
 
         <div className={cn('lg:col-span-5', flip ? 'lg:order-1 lg:col-start-1 lg:pr-6' : 'lg:pl-6')}>
