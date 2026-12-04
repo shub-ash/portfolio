@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-coal: #10110f;
+  --color-char: #171815;
+  --color-smoke: #24251f;
+  --color-bone: #ecebe4;
+  --color-ash: #93948b;
+  --color-acid: #c8ff2e;
+  --color-line: rgb(236 235 228 / 0.1);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-spin-slow: spin var(--dur, 60s) linear infinite;
+  --animate-spin-rev: spin var(--dur, 60s) linear infinite reverse;
+  --animate-marquee: marquee var(--dur, 30s) linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgb(200 255 46 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgb(200 255 46 / 0);
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+@keyframes bar-rise {
+  0%,
+  100% {
+    transform: scaleY(var(--from, 0.3));
+  }
+  50% {
+    transform: scaleY(var(--to, 1));
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+@keyframes cube-turn {
+  to {
+    transform: rotateX(-24deg) rotateY(360deg);
+  }
+}
+@keyframes chunk-load {
+  0%,
+  12% {
+    transform: scaleX(0);
+  }
+  45%,
+  88% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes scroll-hint {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background: var(--color-ink);
+  }
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  /* Oversized condensed display type */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .display-soft {
+    font-family: var(--font-display);
+    font-stretch: 82%;
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+  /* Outlined type. The fill matches the surface behind it and is painted over
+     the stroke, hiding the inner contour overlaps variable fonts would show. */
+  .text-outline {
+    color: var(--outline-fill, var(--color-ink));
+    -webkit-text-stroke: 2px rgb(236 235 228 / 0.28);
+    paint-order: stroke fill;
+  }
+  .shell {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    max-width: 120rem;
+  }
+  .mask-line {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* room for descenders and italic overhang so the mask does not clip them */
+    padding: 0 0.08em 0.12em;
+    margin: 0 -0.08em -0.12em;
+  }
+  .mask-line > span {
+    display: inline-block;
+    will-change: transform;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-expo);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+  .orbit[data-paused='true'] * {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Film grain — a static SVG turbulence tile, cheap to composite */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Orbit + marquee hold a static pose instead of collapsing to their end frame */
+  .animate-spin-slow,
+  .animate-spin-rev,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
